@@ -32,7 +32,7 @@ app.get('/', (req, res) => {
 app.get('/YU_GI_OH/delete/:id', (req, res) => {
     let critere = req.params.id
     console.log("ID = " + critere)
-    mysqlconnexion.query('DELETE FROM cartes WHERE id = ?', [critere], (err, lignes, champs) => {
+    mysqlconnexion.query('DELETE FROM carte WHERE id = ?', [critere], (err, lignes, champs) => {
         if (!err) {
             console.log("Effacement terminé")
             res.redirect("/YU_GI_OH")
@@ -48,7 +48,7 @@ app.get('/YU_GI_OH/update/:id', (req, res) => {
     console.log("ID à modifier = " + critere);
 
     // On récupère la carte pour l'injecter dans le formulaire
-    mysqlconnexion.query('SELECT * FROM cartes WHERE id = ?', [critere], (err, lignes) => {
+    mysqlconnexion.query('SELECT * FROM carte WHERE id = ?', [critere], (err, lignes) => {
         if (!err && lignes.length > 0) {
             // On affiche une vue formulaire en lui passant les données de la carte
             res.render("formulaire", { carte: lignes[0] });
@@ -60,7 +60,7 @@ app.get('/YU_GI_OH/update/:id', (req, res) => {
 });
 
 app.get('/YU_GI_OH', (req, res) => {
-    mysqlconnexion.query('SELECT * FROM cartes', (err, lignes) => {
+    mysqlconnexion.query('SELECT * FROM carte', (err, lignes) => {
         if (!err) {
             console.log(lignes);
             res.render("affichage", { YU_GI_OH: lignes });
@@ -72,7 +72,7 @@ app.get('/YU_GI_OH/search/', (req, res) => {
     const critere = `%${req.query.msgSearch}%`
 
     console.log(`Find this : ${critere}`)
-    mysqlconnexion.query('SELECT * FROM cartes WHERE nom LIKE ?', [critere], (err, lignes, champs) => {
+    mysqlconnexion.query('SELECT * FROM carte WHERE nom LIKE ?', [critere], (err, lignes, champs) => {
         if (!err) {
             console.log(lignes)
             res.render("affichage", { YU_GI_OH: lignes });
@@ -83,7 +83,7 @@ app.get('/YU_GI_OH/search/', (req, res) => {
 app.get('/YU_GI_OH/:id', (req, res) => {
     const critere = req.params.id
     console.log(`ID = ${critere}`)
-    mysqlconnexion.query('SELECT * FROM cartes WHERE id = ?', [critere], (err, lignes, champs) => {
+    mysqlconnexion.query('SELECT * FROM carte WHERE id = ?', [critere], (err, lignes, champs) => {
         if (!err) {
             console.log(lignes)
             res.render("affichage", { YU_GI_OH: lignes });
@@ -100,7 +100,7 @@ app.post('/YU_GI_OH', (req, res) => {
 
     if (id) {
         // Modification (Update)
-        const requeteSQL = "UPDATE cartes SET nom = ?, type = ?, attribut = ?, niveau = ?, atk = ?, def = ?, description = ?, image = ? WHERE id = ?";
+        const requeteSQL = "UPDATE carte SET nom = ?, type = ?, attribut = ?, niveau = ?, atk = ?, def = ?, description = ?, image = ? WHERE id = ?";
         const valeurs = [nom, type, attribut, niveau, atk, def, description, image, id];
 
         mysqlconnexion.query(requeteSQL, valeurs, (err) => {
@@ -114,7 +114,7 @@ app.post('/YU_GI_OH', (req, res) => {
         });
     } else {
         // Insertion (Insert)
-        const requeteSQL = "INSERT INTO cartes (nom, type, attribut, niveau, atk, def, description, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        const requeteSQL = "INSERT INTO carte (nom, type, attribut, niveau, atk, def, description, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         const valeurs = [nom, type, attribut, niveau, atk, def, description, image];
 
         mysqlconnexion.query(requeteSQL, valeurs, (err) => {

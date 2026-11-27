@@ -1,4 +1,12 @@
-CREATE TABLE cartes (
+DROP DATABASE IF EXISTS YU_GI_OH;
+CREATE DATABASE YU_GI_OH;
+USE YU_GI_OH;
+
+-- CREATE USER IF NOT EXISTS 'admin'@'localhost' IDENTIFIED BY 'admin';
+-- GRANT ALL PRIVILEGES ON YU_GI_OH.* TO 'admin'@'localhost';
+-- FLUSH PRIVILEGES;
+
+CREATE TABLE carte (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(255) NOT NULL,
     type VARCHAR(50),
@@ -10,7 +18,34 @@ CREATE TABLE cartes (
     image VARCHAR(500)
 );
 
-INSERT INTO cartes (nom, type, attribut, niveau, atk, def, description, image) VALUES
+
+CREATE TABLE user (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	nom VARCHAR(255) NOT NULL,
+	mail varchar(255) NOT NULL,
+	mpd varchar(255) NOT NULL
+);
+
+CREATE TABLE deck (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	user_id INT NOT NULL,
+	nom VARCHAR(255) NOT NULL,
+	FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+
+CREATE TABLE cartes_deck (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	deck_id INT NOT NULL,
+	carte_id INT NOT NULL,
+	zone ENUM('main','extra','side') NOT NULL DEFAULT 'main',
+	quantite TINYINT NOT NULL DEFAULT 1 CHECK (quantite BETWEEN 1 AND 3),
+    UNIQUE (deck_id, carte_id),
+	FOREIGN KEY (deck_id) REFERENCES deck(id) ON DELETE CASCADE,
+    FOREIGN KEY (carte_id) REFERENCES carte(id) ON DELETE CASCADE
+);
+
+
+INSERT INTO carte (nom, type, attribut, niveau, atk, def, description, image) VALUES
 ('"Armes Nobles Inferno - Durendal"', 'Spell Card', NULL, NULL, NULL, NULL, 'Tant que cette carte est équipée à un monstre : vous pouvez ajouter 1 monstre FEU Guerrier de max. Niveau 5 depuis votre Deck à votre main, puis détruisez cette carte. Si cette carte est envoyée au Cimetière parce que le monstre équipé est envoyé au Cimetière : vous pouvez cibler 1 monstre FEU Guerrier de max. Niveau 5 dans votre Cimetière ; Invoquez-le Spécialement, et aussi, vous ne pouvez pas Invoquer Spécialement de monstres (monstres Guerrier exclus) le reste du tour. Vous ne pouvez utiliser qu''1 effet de ""Armes Nobles Inferno - Durendal"" par tour, et uniquement une fois le tour.', 'https://images.ygoprodeck.com/images/cards/37478723.jpg'),
 ('"Armes Nobles Inferno - Hauteclaire"', 'Spell Card', NULL, NULL, NULL, NULL, 'Tant que cette carte est équipée à un monstre : vous pouvez cibler 1 monstre face recto que vous contrôlez ; ce tour, vous ne pouvez pas déclarer d''attaques sauf avec le monstre, et aussi, il obtient la possibilité ce tour de faire une seconde attaque durant chaque Battle Phase, puis détruisez cette carte. Si cette carte est envoyée au Cimetière parce que le monstre équipé est envoyé au Cimetière : vous pouvez cibler 1 monstre face recto sur le Terrain ; détruisez-le. Vous ne pouvez utiliser qu''1 effet de ""Armes Nobles Inferno - Hauteclaire"" par tour, et uniquement une fois le tour.', 'https://images.ygoprodeck.com/images/cards/64867422.jpg'),
 ('"Armes Nobles Inferno - Joyeuse"', 'Spell Card', NULL, NULL, NULL, NULL, 'Tant que cette carte est équipée à un monstre : vous pouvez cibler 1 monstre FEU Guerrier dans votre Cimetière ; ajoutez-le à votre main, puis détruisez cette carte. Si cette carte est envoyée au Cimetière parce que le monstre équipé est envoyé au Cimetière : vous pouvez Invoquer Spécialement 1 monstre FEU Guerrier depuis votre main. Vous ne pouvez utiliser qu''1 effet de ""Armes Nobles Inferno - Joyeuse"" par tour, et uniquement une fois le tour.', 'https://images.ygoprodeck.com/images/cards/90861137.jpg'),
